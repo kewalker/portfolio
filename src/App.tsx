@@ -11,6 +11,7 @@ import GameOfLife from './components/GameOfLife';
 import Boids from './components/Boids';
 import TextToSpeech from './components/TextToSpeech';
 import CellularAutomata from './components/CellularAutomata';
+import Contact from './components/Contact';
 
 interface CardData {
   title: string;
@@ -49,8 +50,7 @@ const App: React.FC = () => {
           {/* Render currentPage as an HTML component */}
           {currentPage === 'Home' && <SelectableCards cards={cardData} />}
           {currentPage === 'About' && <h1>About Component</h1>}
-          {currentPage === 'Contact' && <h1>Contact Component</h1>}
-
+          {currentPage === 'Contact' && <Contact />}
         </header>
       </ThemeProvider>
     </div>
