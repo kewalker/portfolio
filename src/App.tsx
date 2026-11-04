@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import logo from './logo.svg';  // Assuming you have a logo file
-import ButtonBar from './components/ButtonBar'; // Import the ButtonBar component
-import SelectableCards from './components/SelectableCard';
-import './App.css';
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button } from '@mui/material';
 import TemperatureConverter from './components/TemperatureConverter';
 import WeightConverter from './components/WeightConverter';
 import CharacterCounter from './components/CharacterCounter';
@@ -11,50 +8,37 @@ import GameOfLife from './components/GameOfLife';
 import Boids from './components/Boids';
 import TextToSpeech from './components/TextToSpeech';
 import CellularAutomata from './components/CellularAutomata';
-import Contact from './components/Contact';
+import Terrain from './components/Terrain';
+import './App.css';
 
-interface CardData {
-  title: string;
-  description: string;
-  content: React.ReactNode;
-}
-
-const theme = createTheme();
-
-const cardData: CardData[] = [
-  { title: 'Boids Simulator', description: 'A bird-oid object simulator.', content: <Boids /> },
-  { title: 'Cellular Automata', description: 'Cellular Automata, the discrete computational system.', content: <CellularAutomata /> },
-  { title: 'Character Counter', description: 'Count the number of characters in a string.', content: <CharacterCounter /> },
-  { title: 'Game of Life', description: 'The classic Conway Game of Life.', content: <GameOfLife />},
-  { title: 'Temperature Converter', description: 'Convert between Celsius and Fahrenheit.', content: <TemperatureConverter /> },
-  { title: 'Text to Speech', description: 'Produces audio speech for given text.', content: <TextToSpeech /> },
-  { title: 'Weight Converter', description: 'Convert between Kilograms and Pounds.', content: <WeightConverter /> },
+const theme = createTheme({ palette: { mode: 'dark', primary: { main: '#c5ef73' }, background: { paper: '#20251e', default: '#151914' } }, typography: { fontFamily: 'inherit' } });
+const experiments = [
+  { title: 'Procedural terrain', type: 'Simulation', description: 'Grow a tiny island from a seed. Shape its seas and mountains.', component: Terrain, symbol: '△' },
+  { title: 'Boids simulator', type: 'Simulation', description: 'A few simple rules. A flock with a mind of its own.', component: Boids, symbol: '↗' },
+  { title: 'Game of Life', type: 'Simulation', description: 'Watch a tiny world emerge, evolve, and start again.', component: GameOfLife, symbol: '▦' },
+  { title: 'Cellular automata', type: 'Simulation', description: 'Explore the unexpected patterns hiding inside Rule 30.', component: CellularAutomata, symbol: '▧' },
+  { title: 'Character counter', type: 'Utility', description: 'A little tool for keeping your words in check.', component: CharacterCounter, symbol: 'Aa' },
+  { title: 'Text to speech', type: 'Utility', description: 'Give your words a voice, right in your browser.', component: TextToSpeech, symbol: '◖' },
+  { title: 'Temperature converter', type: 'Utility', description: 'Celsius or Fahrenheit? Get on the same degree.', component: TemperatureConverter, symbol: '°' },
+  { title: 'Weight converter', type: 'Utility', description: 'A quick translation between kilograms and pounds.', component: WeightConverter, symbol: '⇄' },
 ];
 
-const App: React.FC = () => {
-
-  const [currentPage, setCurrentPage] = useState('Home');
-
-  const handlePageChange = (page: string) => {
-    setCurrentPage(page);
-  }
-
-  return (
-    <div className="App">
-      <ThemeProvider theme={theme}>
-
-        <ButtonBar currentPage={currentPage} onPageChange={handlePageChange} />
-        <header className="App-header">
-          <img src={logo} className="App-logo" alt="logo" />
-
-          {/* Render currentPage as an HTML component */}
-          {currentPage === 'Home' && <SelectableCards cards={cardData} />}
-          {currentPage === 'About' && <h1>About Component</h1>}
-          {currentPage === 'Contact' && <Contact />}
-        </header>
-      </ThemeProvider>
+export default function App() {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [filter, setFilter] = useState('All');
+  const ActiveExperiment = selected === null ? null : experiments[selected].component;
+  return <ThemeProvider theme={theme}>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <div className="site-shell" id="top">
+      <header className="site-header"><a className="wordmark" href="#top" aria-label="Kenneth Walker home">KW<span>/</span><small>DEV LAB</small></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#playground">Playground</a><a href="#about">About</a><a className="nav-contact" href="mailto:kenneth.lake.walker@gmail.com">Say hello <span>↗</span></a></nav></header>
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow"><span className="status-dot"/> Kenneth Walker · Victoria, BC</p><h1 id="hero-title">Serious about<br/>building.<br/><em>Curious about<br/>everything.</em></h1><p className="hero-description">Software engineer, game maker, and habitual tinkerer. Exploring the space between useful tools and “what happens if…”.</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span>↘</span></a><a className="text-link" href="https://github.com/kewalker">GitHub ↗</a></div></div><div className="hero-art" aria-hidden="true"><div className="art-top"><span>EXPERIMENT_001</span><span>● LIVE CURIOSITY</span></div><div className="cell-field">{Array.from({length: 144}, (_, i) => <i key={i} className={(i * 17 + Math.floor(i / 12) * 13) % 23 < 9 ? 'cell alive' : 'cell'} />)}</div><div className="art-bottom"><span>SIMPLE RULES.<br/>UNEXPECTED POSSIBILITIES.</span><span>↗</span></div></div><div className="hero-foot"><span>CODE / PLAY / REPEAT</span><span>Scroll to explore ↓</span></div></section>
+        <section id="work" className="section"><div className="section-heading"><div><p className="eyebrow">01 / Selected work</p><h2>Built out of curiosity.</h2></div><p>Games, hardware, and the things<br/>that turn an idea into something real.</p></div><div className="project-grid"><article className="project pocket-project"><div className="project-art pocket-art" aria-hidden="true"><span className="art-label">RETRO & HARDWARE</span><div className="handheld"><div className="handheld-screen"><span>POCKET<br/>EXPERIMENTS</span><div className="pixel-line"/></div><div className="handheld-controls"><b>✚</b><span>● ●</span></div></div><span className="art-caption">OLD HARDWARE. NEW POSSIBILITIES.</span></div><div className="project-copy"><p className="eyebrow">01 / Retro development</p><h3>ez-pocket</h3><p>Tools and experiments for the retro ecosystem. Explore ez-pocket, with a GBA core also in development.</p><div className="tags"><span>Analogue Pocket</span><span>Retro tooling</span></div><a className="project-link" href="https://kewalker.github.io/ez-pocket/">Explore ez-pocket ↗</a><p className="project-note">GBA core · Private work in progress</p></div></article><article className="project egg-project"><div className="project-art egg-art" aria-hidden="true"><span className="art-label">GAMES & INTERACTIVE</span><div className="egg-shape"/><span className="egg-title">egg<br/><b>drop.</b></span><span className="art-caption">A LITTLE GAME. A BIG LEARNING EXPERIENCE.</span></div><div className="project-copy"><p className="eyebrow">02 / Game development</p><h3>EggDrop</h3><p>My game project: a place to bring code, interaction, and play together.</p><div className="tags"><span>Game development</span><span>Interactive</span></div><a className="project-link" href="https://play.google.com/store/apps/details?id=com.BitBirdGames.EggDrop">View on Google Play ↗</a></div></article></div></section>
+        <section id="playground" className="section playground"><div className="section-heading"><div><p className="eyebrow">02 / The playground</p><h2>Small ideas. Press play.</h2></div><p>Interactive experiments and handy little tools.<br/>Open one up and have a look around.</p></div><div className="filters" aria-label="Filter experiments">{['All', 'Simulation', 'Utility'].map(value => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value === 'All' ? 'All experiments' : value === 'Simulation' ? 'Simulations' : 'Utilities'} <span>{value === 'All' ? experiments.length : experiments.filter(e => e.type === value).length}</span></button>)}</div><div className="experiment-grid">{experiments.map((experiment, index) => (filter === 'All' || filter === experiment.type) && <button className="experiment" key={experiment.title} onClick={() => setSelected(index)}><div className="experiment-top"><span className="experiment-symbol">{experiment.symbol}</span><span className="experiment-type">{experiment.type}</span><span className="launch-arrow">↗</span></div><h3>{experiment.title}</h3><p>{experiment.description}</p><span className="try-label">Try experiment <span>→</span></span></button>)}</div></section>
+        <section id="about" className="section about"><div><p className="eyebrow">03 / Behind the keyboard</p><h2>Engineer by trade.<br/><em>Builder by default.</em></h2></div><div className="about-copy"><p>I'm Kenneth, a software engineer in Victoria, BC. I enjoy making things work, understanding how they work, and occasionally seeing what happens when I take them apart.</p><p>My interests span .NET and React, AI integrations, game development, and retro hardware. This lab is where that curiosity gets to wander.</p><div className="tags"><span>C# / .NET</span><span>React / TypeScript</span><span>AI exploration</span><span>Games & retro</span></div><a className="text-link" href="https://www.linkedin.com/in/kenneth-walker-5b035b115/">Find me on LinkedIn ↗</a></div></section>
+        <section className="contact-strip"><p>Have something interesting in mind?</p><a href="mailto:kenneth.lake.walker@gmail.com">Let's build something. <span>↗</span></a></section>
+      </main><footer><a className="wordmark" href="#top">KW<span>/</span><small>DEV LAB</small></a><span>Always a work in progress. That's the point.</span><a href="https://github.com/kewalker/portfolio">View source ↗</a></footer>
     </div>
-  );
-};
-
-export default App;
+    <Dialog open={selected !== null} onClose={() => setSelected(null)} maxWidth="md" fullWidth aria-labelledby="experiment-title"><DialogTitle id="experiment-title">{selected !== null && experiments[selected].title}</DialogTitle><DialogContent className="experiment-dialog">{selected !== null && <p>{experiments[selected].description}</p>}{ActiveExperiment && <ActiveExperiment/>}</DialogContent><DialogActions><Button onClick={() => setSelected(null)}>Close experiment</Button></DialogActions></Dialog>
+  </ThemeProvider>;
+}

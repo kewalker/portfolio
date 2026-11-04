@@ -1,4 +1,10 @@
-# Getting Started with Create React App
+# Kenneth Walker / Dev Lab
+
+Personal portfolio and playground for interactive experiments.
+
+**[Visit the live portfolio](https://kewalker.github.io/portfolio/)**
+
+## Getting Started
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
