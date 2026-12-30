@@ -297,10 +297,6 @@ h2 {
   color:#c2cab8;
   border:1px solid var(--line);
   padding:7px 9px}
-.project-copy .project-note {
-  font:10px monospace!important;
-  margin:24px 0 0;
-  color:var(--muted)}
 .filters {
   display:flex;
   gap:8px;
@@ -546,3 +542,21 @@ footer>a:last-child {
 .terrain-controls p { font-size: 12px; line-height: 1.8; color: var(--muted); margin: 0; }
 .terrain-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--muted); }
 @media(max-width: 650px) { .terrain-demo { grid-template-columns: 1fr; } }
+
+.featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+.featured-project .project-art { height: auto; min-height: 360px; }
+.featured-project .project-copy { padding: 40px; align-self: center; }
+.featured-project h3 { font-size: 34px; letter-spacing: -1px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.gba-art { background: #3d3566; color: #f1edff; }
+.cartridge { position: absolute; left: 50%; top: 50%; width: 250px; height: 164px; padding: 24px 24px 0; transform: translate(-50%, -50%) rotate(-7deg); background: #8d8a9c; border-radius: 16px 16px 5px 5px; box-shadow: 14px 14px 0 #2a2449; }
+.cartridge-label { height: 104px; padding: 15px 18px; background: #272d23; color: var(--lime); border-radius: 5px; }
+.cartridge-label b { display: block; font-size: 38px; line-height: 1; letter-spacing: -2px; }
+.cartridge-label span { display: block; margin-top: 6px; font: 10px monospace; letter-spacing: 2px; }
+.cartridge-pins { position: absolute; left: 24px; right: 24px; bottom: 0; height: 16px; background: repeating-linear-gradient(90deg, #d9b45b 0 7px, #6c697b 7px 12px); }
+@media(max-width: 800px) {
+  .featured-project { grid-template-columns: 1fr; }
+  .featured-project .project-art { min-height: 300px; }
+  .featured-project .project-copy { padding: 27px; }
+  .featured-project h3 { font-size: 28px; }
+}

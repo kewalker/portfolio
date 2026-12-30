@@ -11,3 +11,10 @@ test('filters experiments and opens a keyboard-accessible utility dialog', () =>
   expect(screen.getByRole('dialog')).toHaveAccessibleName('Character counter');
   fireEvent.click(screen.getByRole('button', { name: /close experiment/i }));
 });
+
+test('features the GBA core with links to its release and source', () => {
+  render(<App />);
+  expect(screen.getByRole('heading', { name: 'GBA by BitBird' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /download the latest release/i })).toHaveAttribute('href', 'https://github.com/kewalker/gba-core/releases/latest');
+  expect(screen.queryByText(/private work in progress/i)).not.toBeInTheDocument();
+});
