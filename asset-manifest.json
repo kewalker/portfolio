@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.6c427af3.css",
-    "main.js": "/portfolio/static/js/main.721e6441.js",
+    "main.css": "/portfolio/static/css/main.08ce1b96.css",
+    "main.js": "/portfolio/static/js/main.e9c6bb96.js",
     "static/js/453.ace21015.chunk.js": "/portfolio/static/js/453.ace21015.chunk.js",
     "index.html": "/portfolio/index.html",
-    "main.6c427af3.css.map": "/portfolio/static/css/main.6c427af3.css.map",
-    "main.721e6441.js.map": "/portfolio/static/js/main.721e6441.js.map",
+    "main.08ce1b96.css.map": "/portfolio/static/css/main.08ce1b96.css.map",
+    "main.e9c6bb96.js.map": "/portfolio/static/js/main.e9c6bb96.js.map",
     "453.ace21015.chunk.js.map": "/portfolio/static/js/453.ace21015.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.6c427af3.css",
-    "static/js/main.721e6441.js"
+    "static/css/main.08ce1b96.css",
+    "static/js/main.e9c6bb96.js"
   ]
 }
